@@ -7,14 +7,14 @@ export function GameNav() {
   return (
     <nav style={{
       position: 'fixed',
-      left: '2rem',
+      left: 'var(--game-nav-left)',
       top: '50%',
       transform: 'translateY(-50%)',
-      zIndex: 100,
+      width: 'var(--game-nav-width)',
       display: 'flex',
       flexDirection: 'column',
       gap: '0.25rem',
-      fontFamily: '"Press Start 2P", monospace', // or your pixel font
+      boxSizing: 'border-box',
     }}>
       {items.map((item, i) => (
         <div
@@ -27,7 +27,7 @@ export function GameNav() {
             gap: '0.5rem',
             cursor: 'pointer',
             padding: '0.4rem 0',
-            fontSize: '0.65rem',
+            fontSize: '1.5rem',
             letterSpacing: '0.05em',
             color: i === cursorIndex ? '#e8e0c8' : '#555048',
             transition: 'color 0.1s',
@@ -45,7 +45,7 @@ export function GameNav() {
                 transition={{ opacity: { repeat: Infinity, duration: 0.8 }, x: { duration: 0.1 } }}
                 style={{ display: 'inline-block', width: '8px' }}
               >
-                ▶
+              {'>'}
               </motion.span>
             )}
             {i !== cursorIndex && (

@@ -5,6 +5,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 
 import type { Route } from "./+types/root";
@@ -12,7 +13,7 @@ import "./app.css";
 import { CRTOverlay } from "./CRTOverlay";
 import { GameNav } from "./GameNav";
 import { SceneTransition } from "./SceneTransition";
-
+import { useNavigate } from "react-router";
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
@@ -22,7 +23,7 @@ export const links: Route.LinksFunction = () => [
   },
   {
   rel: "stylesheet",
-  href: "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap",
+  href: "https://fonts.googleapis.com/css2?family=Press+Start+2P&:wght@400..700&display=swap",
 }
 ];
 
@@ -35,7 +36,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className="crt-flicker">
         <CRTOverlay scanlineOpacity={0.10} vignetteStrength={0.5} />
         {children}
         <ScrollRestoration />
@@ -46,13 +47,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const showNav = pathname !== '/';
   return (
-    <>
-      <GameNav />
+    <div className={showNav ? "app-shell has-game-nav" : "app-shell"}>
+      {showNav && <GameNav />}
       <SceneTransition>
-        <Outlet />
+        <main className="route-content">
+          <Outlet />
+        </main>
       </SceneTransition>
-    </>
+    </div>
   );
 }
 
@@ -60,7 +65,6 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   let message = "Oops!";
   let details = "An unexpected error occurred.";
   let stack: string | undefined;
-
   if (isRouteErrorResponse(error)) {
     message = error.status === 404 ? "404" : "Error";
     details =
@@ -71,16 +75,27 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     details = error.message;
     stack = error.stack;
   }
-
+const navigate = useNavigate();
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
-          <code>{stack}</code>
-        </pre>
-      )}
+    <main className="w-full h-[100dvh] flex items-center justify-center p-4" >
+        <div className="max-w-[500px] w-full space-y-6  border-8 border-white pixel-frame">
+          <div className="w-full bg-white flex justify-between " >
+            <p className="text-black">
+              Error!!
+            </p>
+            
+          </div>
+          <nav className="p-6">
+            <p className="leading-6 text-gray-700 dark:text-gray-200 text-center">
+              Error: {message} {details}
+            </p>
+            <div className="flex justify-around w-full gap-4 mt-8" >
+            <button className="border-4 border-white bg-white pixel-frame-sm text-black cursor-pointer" onClick={() => navigate('/')} >
+              Return
+            </button>
+            </div>
+          </nav>
+        </div>
     </main>
   );
 }

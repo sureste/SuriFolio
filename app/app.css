@@ -1,8 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Pixelify Sans", ui-sans-serif, system-ui, sans-serif,
+  --font-sans: "Press Start 2P", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --shadow-pixel-frame:
+    -12px 0 0 -6px white,
+    -21px 0 0 -12px white,
+    12px 0 0 -6px white,
+    21px 0 0 -12px white;
+
+    --shadow-pixel-frame-sm:
+    -4px 0 0 -2px white,   /* Left inner shadow */
+    -8px 0 0 -4px white, /* Leftmost shadow */
+     4px 0 0 -2px white,   /* Right inner shadow */
+     8px 0 0 -4px white; /* Rightmost shadow */
 }
 
 html,
@@ -14,3 +26,117 @@ body {
   }
 }
 
+body.crt-flicker {
+  position: relative;
+}
+
+.app-shell {
+  --game-nav-left: 3rem;
+  --game-nav-width: 14rem;
+  --game-nav-gap: 3rem;
+  min-height: 100dvh;
+}
+
+.route-content {
+  min-height: 100dvh;
+}
+
+.has-game-nav .route-content {
+  padding-left: calc(var(--game-nav-left) + var(--game-nav-width) + var(--game-nav-gap));
+  padding-right: 3rem;
+}
+
+body.crt-flicker::before,
+body.crt-flicker::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+body.crt-flicker::after {
+  background:
+    linear-gradient(rgba(245, 213, 138, 0.12), rgba(245, 213, 138, 0.12)),
+    radial-gradient(circle at 50% 45%, rgba(255, 236, 178, 0.12), transparent 48%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: crt-light-flash 6.8s linear infinite;
+}
+
+body.crt-flicker::before {
+  background: #000;
+  opacity: 0;
+  animation: crt-dark-flicker 6.8s linear infinite;
+}
+
+@keyframes crt-dark-flicker {
+  0%, 3%, 5%, 8%, 42%, 44%, 47%, 49%, 71%, 73%, 100% {
+    opacity: 0;
+  }
+
+  3.4% {
+    opacity: 0.16;
+  }
+
+  4.2% {
+    opacity: 0;
+  }
+
+  6.4% {
+    opacity: 0.24;
+  }
+
+  43% {
+    opacity: 0;
+  }
+
+  45.2% {
+    opacity: 0.2;
+  }
+
+  48% {
+    opacity: 0;
+  }
+
+  72% {
+    opacity: 0.14;
+  }
+}
+
+@keyframes crt-light-flash {
+  0%, 3%, 5%, 8%, 42%, 44%, 47%, 49%, 71%, 73%, 100% {
+    opacity: 0;
+  }
+
+  4.2% {
+    opacity: 0.16;
+  }
+
+  6.4% {
+    opacity: 0.05;
+  }
+
+  43% {
+    opacity: 0.12;
+  }
+
+  45.2% {
+    opacity: 0.04;
+  }
+
+  48% {
+    opacity: 0.08;
+  }
+
+  72% {
+    opacity: 0.06;
+  }
+}
+
+.pixel-frame {
+  box-shadow: var(--shadow-pixel-frame);
+}
+.pixel-frame-sm {
+  box-shadow: var(--shadow-pixel-frame-sm);
+}

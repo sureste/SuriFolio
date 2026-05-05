@@ -7,7 +7,7 @@ export function Welcome() {
       <div className="flex-1 flex flex-col items-center gap-16 min-h-0">
         <header className="flex flex-col items-center gap-9">
           <div className="w-[500px] max-w-[100vw] p-4">
-            <img
+            {/* <img
               src={logoLight}
               alt="React Router"
               className="block w-full dark:hidden"
@@ -16,29 +16,34 @@ export function Welcome() {
               src={logoDark}
               alt="React Router"
               className="hidden w-full dark:block"
-            />
+            /> */}
+            <h1 className="w-full  text-2xl text-center" >
+              Suri Portfolio
+            </h1>
           </div>
         </header>
-        <div className="max-w-[300px] w-full space-y-6 px-4">
-          <nav className="rounded-3xl border border-gray-200 p-6 dark:border-gray-700 space-y-4">
-            <p className="leading-6 text-gray-700 dark:text-gray-200 text-center">
-              What&apos;s next?
+        <div className="max-w-[300px] w-full space-y-6  border-8 border-white pixel-frame">
+          <div className="w-full bg-white flex justify-between " >
+            <p className="text-black">
+              Setup.exe
             </p>
-            <ul>
-              {resources.map(({ href, text, icon }) => (
-                <li key={href}>
-                  <a
-                    className="group flex items-center gap-3 self-stretch p-3 leading-normal text-blue-700 hover:underline dark:text-blue-500"
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {icon}
-                    {text}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p className="text-black">
+              X
+            </p>
+          </div>
+          <nav className="p-6">
+            <p className="leading-6 text-gray-700 dark:text-gray-200 text-center">
+              Ready to launch portfolio.bash?
+            </p>
+            <div className="flex justify-around w-full gap-4 mt-4" >
+            <button className="border-4 border-white bg-white pixel-frame-sm text-black cursor-pointer" >
+              Yes
+            </button>
+            <button className="border-4 border-white bg-white pixel-frame-sm text-black cursor-pointer">
+              No
+            </button>
+
+            </div>
           </nav>
         </div>
       </div>
