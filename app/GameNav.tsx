@@ -27,7 +27,7 @@ export function GameNav() {
             gap: '0.5rem',
             cursor: 'pointer',
             padding: '0.4rem 0',
-            fontSize: '1.5rem',
+            fontSize: '1rem',
             letterSpacing: '0.05em',
             color: i === cursorIndex ? '#e8e0c8' : '#555048',
             transition: 'color 0.1s',
