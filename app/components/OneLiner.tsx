@@ -1,5 +1,6 @@
 interface OneLinerProps{
     text: string;
+    title: string;
 }
 
 const OneLiner = (props: OneLinerProps) => {
@@ -7,9 +8,9 @@ const OneLiner = (props: OneLinerProps) => {
     <div style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '14px',
+        gap: '32px',
     }} >
-    <h1 className="text-xl font-bold">About</h1>
+    <h1 className="text-xl font-bold">{props.title}</h1>
       <p className="text-sm text-start w-[80%]">
         {props.text}
       </p>

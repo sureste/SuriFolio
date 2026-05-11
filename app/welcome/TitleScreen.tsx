@@ -24,7 +24,7 @@ export default function TitleScreen() {
 
   const handleScreenAnimationComplete = () => {
     if (isExiting) {
-      navigate('/about')
+      navigate('/start')
     }
   }
 

@@ -5,9 +5,9 @@ export type MenuItem = {
 }
 
 export const MENU_ITEMS = [
-  { id: 'title', label: '> START', path: '/' },
-  { id: 'about', label: '> CHARACTER', path: '/about' },
-  { id: 'projects', label: '> INVENTORY', path: '/projects' },
-  { id: 'skills', label: '> STATS', path: '/skills' },
-  { id: 'contact', label: '> TRANSMIT', path: '/contact' },
+  { id: 'title', label: '> START', path: '/start' },
+  { id: 'about', label: '> ABOUT ME', path: '/about' },
+  { id: 'projects', label: '> PROJECTS', path: '/projects' },
+  { id: 'skills', label: '> ADDITIONAL INFORMATION', path: '/skills' },
+  { id: 'contact', label: '> TITLE SCREEN', path: '/' },
 ] as const satisfies readonly MenuItem[]
