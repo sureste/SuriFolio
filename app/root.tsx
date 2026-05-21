@@ -14,6 +14,7 @@ import { CRTOverlay } from "./CRTOverlay";
 import { GameNav } from "./GameNav";
 import { SceneTransition } from "./SceneTransition";
 import { useNavigate } from "react-router";
+import { StarField } from "./StarField";
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
@@ -38,6 +39,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body className="crt-flicker">
         <CRTOverlay scanlineOpacity={0.10} vignetteStrength={0.5} />
+        <StarField shootingStars={true} direction="drift" />
         {children}
         <ScrollRestoration />
         <Scripts />

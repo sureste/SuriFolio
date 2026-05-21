@@ -4,6 +4,8 @@ import { useGameNav } from './hooks/useGameNav'
 export function GameNav() {
   const { cursorIndex, setCursorIndex, select, items } = useGameNav()
 
+  console.log({cursorIndex, items})
+
   return (
     <nav style={{
       position: 'fixed',
@@ -30,6 +32,8 @@ export function GameNav() {
             fontSize: '1rem',
             letterSpacing: '0.05em',
             color: i === cursorIndex ? '#e8e0c8' : '#555048',
+            transform: i === cursorIndex ? 'translateX(0.5rem)' : 'translateX(0)',
+            marginRight: i === cursorIndex ? '-0.5rem' : '0',
             transition: 'color 0.1s',
             userSelect: 'none',
           }}
@@ -41,26 +45,24 @@ export function GameNav() {
                 key="cursor"
                 initial={{ opacity: 0, x: -4 }}
                 animate={{ opacity: [1, 0, 1], x: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ opacity: { repeat: Infinity, duration: 0.8 }, x: { duration: 0.1 } }}
-                style={{ display: 'inline-block', width: '8px' }}
+                hidden={i !== cursorIndex}
+                transition={{ opacity: { repeat: Infinity },  }}
+                style={{ 
+                  display: 'inline-block', 
+                  width: '8px' 
+                }}
               >
               {'>'}
               </motion.span>
             )}
-            {i !== cursorIndex && (
-              <span style={{ display: 'inline-block', width: '8px' }} />
-            )}
+            
           </AnimatePresence>
 
-          <span>{item.label}</span>
-
-          {/* "New" indicator for unvisited sections */}
-          {/* {item.isNew && (
-            <span style={{ fontSize: '0.5rem', color: '#a08060', marginLeft: '4px' }}>
-              NEW
-            </span>
-          )} */}
+          <span style=
+          {{ minWidth: '100px', 
+          width: '100%',
+          overflowWrap: 'break-word' 
+          }}>{item.label}</span>
         </div>
       ))}
     </nav>

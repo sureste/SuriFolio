@@ -30,7 +30,7 @@ export default function TitleScreen() {
 
   return (
     <motion.div
-      className="relative min-h-screen bg-[#080707] flex flex-col items-center justify-center overflow-hidden"
+      className="relative min-h-screen  flex flex-col items-center justify-center overflow-hidden"
       onClick={openMenu}
       animate={
         isExiting

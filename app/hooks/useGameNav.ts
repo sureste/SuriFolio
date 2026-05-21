@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
+import {Howl, Howler} from 'howler';
 import { useLocation, useNavigate } from 'react-router'
 import { MENU_ITEMS } from '../data/menuItems'
 import type { MenuItem } from '../data/menuItems'
@@ -25,7 +26,10 @@ export function useGameNav(): UseGameNavResult {
   const navigate = useNavigate()
   const location = useLocation()
   const itemCount: number = MENU_ITEMS.length
-
+  const selectSound = new Howl({
+    src: ['/shootRetro.mp3'],
+    volume: 0.1,
+  })
   const currentIndex = MENU_ITEMS.findIndex(i => i.path === location.pathname)
   const [cursorIndex, setCursorIndex] = useState<number>(
     currentIndex === -1 ? DEFAULT_INDEX : currentIndex
@@ -49,7 +53,7 @@ export function useGameNav(): UseGameNavResult {
 
     setCursorIndex(nextIndex)
     navigate(nextItem.path)
-    // fire your UI sound here: playSound('select')
+    selectSound.play()
   }, [itemCount, navigate])
 
   useEffect(() => {
@@ -60,11 +64,11 @@ export function useGameNav(): UseGameNavResult {
     const handler = (e: globalThis.KeyboardEvent) => {
       if (e.key === 'ArrowUp') {
         setCursorIndex(i => getValidIndex(i - 1, itemCount))
-        // playSound('cursor')
+    selectSound.play()
       }
       if (e.key === 'ArrowDown') {
         setCursorIndex(i => getValidIndex(i + 1, itemCount))
-        // playSound('cursor')
+    selectSound.play()
       }
       if (e.key === 'Enter') {
         select(cursorIndex)

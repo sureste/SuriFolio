@@ -8,15 +8,26 @@ interface CustomDialogProps {
   draggableRef: React.RefObject<HTMLDivElement | null>;
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  dialogClassName?: string;
+  bodyClassName?: string;
 }
 
-const CustomDialog = ({ draggableRef, open, setOpen, Title, DialogInnerText, children }: CustomDialogProps) => {
+const CustomDialog = ({
+  draggableRef,
+  open,
+  setOpen,
+  Title,
+  DialogInnerText,
+  children,
+  dialogClassName = "sm:max-w-lg",
+  bodyClassName = "items-center justify-center w-full h-full",
+}: CustomDialogProps) => {
   return (
     <Dialog open={open} onClose={setOpen} className="relative z-10">
       <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
         <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
           <Draggable nodeRef={draggableRef} handle=".dialog-drag-handle">
-            <div ref={draggableRef} className="sm:my-8 sm:w-full sm:max-w-lg">
+            <div ref={draggableRef} className={`sm:my-8 sm:w-full ${dialogClassName}`}>
               <DialogPanel
                 transition
                 className="relative transform overflow  
@@ -43,7 +54,7 @@ const CustomDialog = ({ draggableRef, open, setOpen, Title, DialogInnerText, chi
                           </button>
                         </div>
                       </DialogTitle>
-                      <div className="flex flex-col items-center justify-center w-full h-full p-4" >
+                      <div className={`flex flex-col p-4 ${bodyClassName}`} >
                       {DialogInnerText && (
                         <div className="my-4 w-full ">
                           <p className="text-sm text-center w-3/4 text-gray-400">
