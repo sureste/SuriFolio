@@ -27,7 +27,7 @@ export function useGameNav(): UseGameNavResult {
   const location = useLocation()
   const itemCount: number = MENU_ITEMS.length
   const selectSound = new Howl({
-    src: ['/shootRetro.mp3'],
+    src: ['/soundEffect.mp3'],
     volume: 0.1,
   })
   const currentIndex = MENU_ITEMS.findIndex(i => i.path === location.pathname)
