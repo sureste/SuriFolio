@@ -4,6 +4,14 @@ import CustomLiner from "~/components/CustomLiner";
 import OneLiner from "~/components/OneLiner";
 import ReactPlayer from 'react-player';
 import MovingCustomDialog from "~/components/MovingCustomDialog";
+import type { Route } from "./+types/start";
+
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "SuriFolio | Start" },
+    { name: "description", content: "Start exploring SuriFolio." },
+  ];
+}
 
 const start = () => {
     const draggableRef = useRef<HTMLDivElement>(null);
@@ -19,17 +27,6 @@ const start = () => {
             <div className="flex flex-col items-center gap-4" >
                 <p>This is a button btw, it does things</p>
         <button className="w-12.5 h-12.5 bg-amber-300" onClick={() => setOpen(true)} />
-        {/* <CustomDialog draggableRef={draggableRef} open={open} setOpen={setOpen} Title="skelleton.exe"  > 
-            <ReactPlayer src="https://www.youtube.com/watch?v=O8XfV8aPAyQ" 
-            width={"400px"} 
-            height={"400px"} 
-            loop={true} 
-            preload="auto"
-            volume={1} 
-            playing={true}
-            controls={false}
-             />
-        </CustomDialog> */}
         <MovingCustomDialog draggableRef={draggableRef} open={open} setOpen={setOpen} Title="skelleton.exe" autoMove={true} > 
             <ReactPlayer src="https://www.youtube.com/watch?v=O8XfV8aPAyQ" 
             width={"400px"} 

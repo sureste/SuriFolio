@@ -15,7 +15,9 @@ import { GameNav } from "./GameNav";
 import { SceneTransition } from "./SceneTransition";
 import { useNavigate } from "react-router";
 import { StarField } from "./StarField";
+import logo from "/logo.png";
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: logo, type: "image/png" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",
@@ -52,14 +54,28 @@ export default function App() {
   const { pathname } = useLocation();
   const showNav = pathname !== '/';
   return (
-    <div className={showNav ? "app-shell has-game-nav" : "app-shell"}>
-      {showNav && <GameNav />}
-      <SceneTransition>
-        <main className="route-content">
-          <Outlet />
-        </main>
-      </SceneTransition>
-    </div>
+    <>
+      {/* TODO: Replace this temporary mobile/tablet blocker with responsive layouts. */}
+      <main className="flex min-h-screen items-center justify-center px-6 text-center xl:hidden">
+        <section className="flex max-w-xl flex-col gap-5 border-8 border-white bg-black p-6 text-white pixel-frame">
+          <p className="text-sm text-green-500">WORK IN PROGRESS</p>
+          <h1 className="text-lg leading-8">SuriFolio is desktop-only for now</h1>
+          <p className="text-xs leading-6 text-gray-300">
+            The mobile and tablet version is still being tuned. Please check back later
+            from a larger screen.
+          </p>
+        </section>
+      </main>
+
+      <div className={showNav ? "app-shell has-game-nav hidden xl:block" : "app-shell hidden xl:block"}>
+        {showNav && <GameNav />}
+        <SceneTransition>
+          <main className="route-content">
+            <Outlet />
+          </main>
+        </SceneTransition>
+      </div>
+    </>
   );
 }
 

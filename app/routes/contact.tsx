@@ -15,7 +15,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Contact" },
+    { title: "SuriFolio | Contact" },
     { name: "description", content: "Send Antonio a message." },
   ];
 }

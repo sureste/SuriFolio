@@ -1,10 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useCallback, useEffect, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
-
+import logo from "/logo.png"
 export default function TitleScreen() {
   const navigate = useNavigate()
   const [isExiting, setIsExiting] = useState(false)
+  const logoMaskStyle = { '--logo-mask': `url(${logo})` } as CSSProperties & {
+    '--logo-mask': string
+  }
 
   const openMenu = useCallback(() => {
     if (isExiting) {
@@ -62,7 +65,12 @@ export default function TitleScreen() {
           <motion.div
             className="text-[104px] text-[#2e2920] mb-10 tracking-widest"
           >
-            {String.fromCharCode(0x2b21)}
+            <span
+              role="img"
+              aria-label="logo"
+              className="block h-14 w-14 bg-[#c8bc98] mask-(--logo-mask) mask-center mask-no-repeat mask-contain [-webkit-mask-image:var(--logo-mask)] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
+              style={logoMaskStyle}
+            />
           </motion.div>
         
       </AnimatePresence>
@@ -72,12 +80,12 @@ export default function TitleScreen() {
       </h1>
 
       <p className="text-[14px] tracking-[0.5em] text-[#3a3428] mb-16 animate-[fadeup_1.2s_1.3s_both]">
-        v 0 . 1 . 0
+        v 1 . 0 . 0
       </p>
 
       <button
         onClick={openMenu}
-        className="text-[16px] tracking-[0.18em] text-[#6a5e44] animate-[blink_1.4s_step-start_infinite] animate-[fadeup_1s_1.9s_both] bg-transparent border-none cursor-pointer font-pixel"
+        className="text-[16px] tracking-[0.18em] text-[#6a5e44] animate-[blink_1.4s_step-start_infinite] bg-transparent border-none cursor-pointer font-pixel"
       >
         - press any key -
       </button>

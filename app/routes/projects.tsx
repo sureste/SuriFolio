@@ -1,6 +1,11 @@
 import { useRef, useState } from "react";
 import CustomDialog from "~/components/CustomDialog";
 import OneLiner from "~/components/OneLiner";
+import itchio from "/Itchio.png"
+import github from "/GitHub-Icon-White-Dark-Background-Logo.wine.svg"
+import SurifolioSS from "/SuriFolioSS.png"
+import type { Route } from "./+types/projects";
+
 
 type ProjectCard = {
   id: number;
@@ -14,34 +19,40 @@ type ProjectCard = {
   }[];
 };
 
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "SuriFolio | Projects" },
+    { name: "description", content: "Explore Antonio Madrigal's projects." },
+  ];
+}
+
 const projectCards: ProjectCard[] = [
   {
     id: 1,
-    title: "School Project",
-    summary: "A class project focused on building and polishing a complete interactive experience.",
+    title: "Check out my games",
+    summary: "During my game development journey, I have created several small games and prototypes to explore different mechanics and ideas.",
     details:
-      "This project was built while practicing the full development flow: planning the feature set, implementing the main screens, testing interactions, and polishing the final presentation.",
+      "Some of these game were Game Jams and others were personal projects. I have learned a lot from each of them, and I am always looking for new ways to improve my skills and create fun and engaging experiences.",
     images: [
-      "https://picsum.photos/seed/suri-project-1/900/600",
-      "https://picsum.photos/seed/suri-project-1b/900/600",
-      "https://picsum.photos/seed/suri-project-1c/900/600",
+      itchio,
+      
     ],
     links: [
-      { label: "Repository", href: "https://github.com/" },
-      { label: "Demo", href: "https://example.com/" },
+      { label: "Account", href: "https://github.com/" },
+      
     ],
   },
   {
     id: 2,
-    title: "Game Prototype",
-    summary: "A small game prototype made to experiment with mechanics and feel.",
+    title: "My GitHub Projects",
+    summary: "Some of my no longer deployed projects, but still worth checking out.",
     details:
-      "The goal here was to get a playable loop working quickly, then tune the controls, feedback, and pacing until it felt clear and responsive.",
+      "There are some projects that I have worked on that are no longer deployed, but still worth checking out. These projects showcase my skills and experience as a software developer, and I am proud of the work I have done on them.",
     images: [
-      "https://picsum.photos/seed/suri-project-2/900/600",
-      "https://picsum.photos/seed/suri-project-2b/900/600",
+      github,
+      
     ],
-    links: [{ label: "Play", href: "https://example.com/" }],
+    links: [{ label: "Account", href: "https://github.com/sureste" }],
   },
   {
     id: 3,
@@ -50,47 +61,47 @@ const projectCards: ProjectCard[] = [
     details:
       "A personal site for showing projects, experiments, skills, and little interactive details. The focus is making it feel playful while still being easy to navigate.",
     images: [
-      "https://picsum.photos/seed/suri-project-3/900/600",
-      "https://picsum.photos/seed/suri-project-3b/900/600",
+      SurifolioSS,
+      
     ],
     links: [{ label: "Source", href: "https://github.com/" }],
   },
-  {
-    id: 4,
-    title: "Professional Work",
-    summary: "A professional job where the focus was shipping practical product features.",
-    details:
-      "This work involved turning requirements into production UI and backend behavior, keeping the experience reliable and straightforward for real users.",
-    images: [
-      "https://picsum.photos/seed/suri-project-4/900/600",
-      "https://picsum.photos/seed/suri-project-4b/900/600",
-    ],
-    links: [{ label: "Case Study", href: "https://example.com/" }],
-  },
-  {
-    id: 5,
-    title: "React Experiment",
-    summary: "A frontend experiment for practicing components, state, and UI polish.",
-    details:
-      "This project explored React component structure, state transitions, and reusable interface pieces while keeping the visual style consistent.",
-    images: [
-      "https://picsum.photos/seed/suri-project-5/900/600",
-      "https://picsum.photos/seed/suri-project-5b/900/600",
-    ],
-    links: [{ label: "Repository", href: "https://github.com/" }],
-  },
-  {
-    id: 6,
-    title: "Tooling Project",
-    summary: "A utility project made to automate repetitive work.",
-    details:
-      "This one is about reducing manual steps, organizing data, and making a common workflow faster and less annoying to repeat.",
-    images: [
-      "https://picsum.photos/seed/suri-project-6/900/600",
-      "https://picsum.photos/seed/suri-project-6b/900/600",
-    ],
-    links: [{ label: "Demo", href: "https://example.com/" }],
-  },
+  // {
+  //   id: 4,
+  //   title: "Professional Work",
+  //   summary: "A professional job where the focus was shipping practical product features.",
+  //   details:
+  //     "This work involved turning requirements into production UI and backend behavior, keeping the experience reliable and straightforward for real users.",
+  //   images: [
+  //     "https://picsum.photos/seed/suri-project-4/900/600",
+  //     "https://picsum.photos/seed/suri-project-4b/900/600",
+  //   ],
+  //   links: [{ label: "Case Study", href: "https://example.com/" }],
+  // },
+  // {
+  //   id: 5,
+  //   title: "React Experiment",
+  //   summary: "A frontend experiment for practicing components, state, and UI polish.",
+  //   details:
+  //     "This project explored React component structure, state transitions, and reusable interface pieces while keeping the visual style consistent.",
+  //   images: [
+  //     "https://picsum.photos/seed/suri-project-5/900/600",
+  //     "https://picsum.photos/seed/suri-project-5b/900/600",
+  //   ],
+  //   links: [{ label: "Repository", href: "https://github.com/" }],
+  // },
+  // {
+  //   id: 6,
+  //   title: "Tooling Project",
+  //   summary: "A utility project made to automate repetitive work.",
+  //   details:
+  //     "This one is about reducing manual steps, organizing data, and making a common workflow faster and less annoying to repeat.",
+  //   images: [
+  //     "https://picsum.photos/seed/suri-project-6/900/600",
+  //     "https://picsum.photos/seed/suri-project-6b/900/600",
+  //   ],
+  //   links: [{ label: "Demo", href: "https://example.com/" }],
+  // },
 ];
 
 const Projects = () => {

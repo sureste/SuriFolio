@@ -4,11 +4,11 @@ import type { Route } from "./+types/about";
 import Jobs from "~/components/Jobs";
 import TechStack from "~/components/TechStack";
 import Education from "~/components/Education";
-
+import selfie from "/Selfie.jpeg"
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "About me" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "SuriFolio | About" },
+    { name: "description", content: "Learn more about Antonio Madrigal." },
   ];
 }
 
@@ -33,9 +33,9 @@ export default function About() {
             <p>29/03/2001</p>
           </div>
           <img
-            src="https://picsum.photos/200/300"
-            alt="Random Image"
-            className="w-85 h-95 rounded-lg"
+            src={selfie}
+            alt="Antonio Madrigal"
+            className="w-85 h-95 rounded-lg object-center-right object-cover"
           />
         </div>
       </CustomLiner>

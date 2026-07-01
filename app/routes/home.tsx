@@ -3,7 +3,7 @@ import TitleScreen from "~/welcome/TitleScreen";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Start Suring" },
+    { title: "SuriFolio" },
     { name: "description", content: "Welcome to SuriFolio!" },
   ];
 }
